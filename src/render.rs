@@ -283,7 +283,7 @@ pub fn paint(view: &View<'_>) -> Vec<Line> {
             &truncate(&format!("{marker}{name}"), frame.list_cols),
             frame.list_cols,
         );
-        let mut text = Text::new(body);
+        let mut text = Text::from(body);
         if selected && view.focus == Focus::List {
             text = text.selected();
         }
@@ -303,7 +303,7 @@ pub fn paint(view: &View<'_>) -> Vec<Line> {
             lines.push(Line {
                 x: bar.col,
                 y: frame.list_y + offset,
-                text: Text::new(mark),
+                text: Text::from(mark),
             });
         }
     }
@@ -442,7 +442,7 @@ fn push_slice(
     if slice.is_empty() {
         return;
     }
-    let mut item = Text::new(slice);
+    let mut item = Text::from(slice);
     if selected {
         item = item.selected();
     }
@@ -457,7 +457,7 @@ fn plain(x: usize, y: usize, text: &str, cols: usize) -> Line {
     Line {
         x,
         y,
-        text: Text::new(truncate(text, cols.saturating_sub(x))),
+        text: Text::from(truncate(text, cols.saturating_sub(x))),
     }
 }
 

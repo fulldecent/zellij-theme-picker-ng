@@ -6,7 +6,7 @@ A window for choosing a Zellij theme. The theme changes as you move through the 
 
 ![Theme picker](screenshot.svg)
 
-This is a [Zellij](https://zellij.dev/) plugin and supports Zellij 0.45 or newer.
+This is a [Zellij](https://zellij.dev/) plugin and supports Zellij 0.46 or newer.
 
 ## Try it out
 
@@ -70,7 +70,7 @@ Enter writes each checked line at the root of `~/.config/zellij/config.kdl` when
 
 When the plugin has not read `config.kdl`, Enter asks Zellij to save the running config. Zellij rewrites the file and keeps the previous text at `config.kdl.bak`.
 
-Zellij 0.45.1 keeps its config in `~/.config/zellij` under the home directory. The plugin asks for full disk access so it can open that folder, read `config.kdl`, and read `themes/*.kdl`. A `theme_dir` outside `~/.config/zellij/themes` is not listed. Built-in names come from Zellij 0.45.1. `atelier.kdl` defines `atelier-sulphurpool`. The name `default` is included. `default-light` is not part of this version.
+Zellij keeps its config in `~/.config/zellij` under the home directory. The plugin asks for full disk access so it can open that folder, read `config.kdl`, and read `themes/*.kdl`. A `theme_dir` outside `~/.config/zellij/themes` is not listed. Built-in names come from Zellij 0.46.1. `atelier.kdl` defines `atelier-sulphurpool`. The names `default`, `default-light`, and `classic` are included. `classic` is the palette `default` used before 0.46.
 
 The bar at the bottom of the pane shows Tab, up, down, Esc, and Enter. Each of those controls can be clicked.
 
