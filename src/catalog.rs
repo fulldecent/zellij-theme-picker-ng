@@ -38,9 +38,11 @@ const BUILTIN: &[&str] = &[
     "catppuccin-latte",
     "catppuccin-macchiato",
     "catppuccin-mocha",
+    "classic",
     "cyber-noir",
     "dayfox",
     "default",
+    "default-light",
     "dracula",
     "everforest-dark",
     "everforest-light",
@@ -71,9 +73,9 @@ const BUILTIN: &[&str] = &[
     "vesper",
 ];
 
-/// Built-in theme names shipped with Zellij 0.45.1, plus the code name `default`.
+/// Built-in theme names shipped with Zellij 0.46.1, plus the code name `default`.
 ///
-/// `atelier.kdl` defines `atelier-sulphurpool`. `default-light` is not in this version.
+/// `atelier.kdl` defines `atelier-sulphurpool`. `classic` is the palette `default` used before 0.46. `default-light` is the light form of the 0.46 default.
 pub fn builtin() -> Vec<String> {
     BUILTIN.iter().map(|name| (*name).to_string()).collect()
 }
@@ -550,6 +552,8 @@ mod tests {
             "gruvbox-light",
             "gruber-darker",
             "default",
+            "default-light",
+            "classic",
             "atelier-sulphurpool",
             "tokyo-night",
             "tokyo-night-dark",
@@ -557,7 +561,20 @@ mod tests {
         ] {
             assert!(names.iter().any(|item| item == name), "{name}");
         }
-        assert!(!names.iter().any(|item| item == "default-light"));
+        let classic = names.iter().position(|item| item == "classic").unwrap();
+        let mocha = names
+            .iter()
+            .position(|item| item == "catppuccin-mocha")
+            .unwrap();
+        let cyber = names.iter().position(|item| item == "cyber-noir").unwrap();
+        assert!(mocha < classic && classic < cyber);
+        let default_name = names.iter().position(|item| item == "default").unwrap();
+        let default_light = names
+            .iter()
+            .position(|item| item == "default-light")
+            .unwrap();
+        let dracula = names.iter().position(|item| item == "dracula").unwrap();
+        assert!(default_name < default_light && default_light < dracula);
     }
 
     #[test]
