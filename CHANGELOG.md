@@ -1,5 +1,32 @@
 # Changelog
 
+## [1.0.0](https://github.com/fulldecent/zellij-theme-picker-ng/compare/v0.1.0...v1.0.0) (2026-12-02)
+
+
+### Features
+
+* attest the download URL and the latest manifest ([b35aec0](https://github.com/fulldecent/zellij-theme-picker-ng/commit/b35aec0529b1be86f2c25ad5fc54a717fc773b39))
+* list the Zellij 0.46 built-in themes ([469ca36](https://github.com/fulldecent/zellij-theme-picker-ng/commit/469ca3689ccd10a0aff78761057e73b6856797c9))
+* list the Zellij 0.46 built-in themes ([c0147cf](https://github.com/fulldecent/zellij-theme-picker-ng/commit/c0147cfb821e9676479c26cfaf009a1c4fc8b020))
+
+
+### Bug Fixes
+
+* guard draft recovery against the wrong release ([7f0836c](https://github.com/fulldecent/zellij-theme-picker-ng/commit/7f0836ca25354c48dae6e8449cb2e9335ccb6310))
+* make the latest reference a valid resource descriptor ([bdbd176](https://github.com/fulldecent/zellij-theme-picker-ng/commit/bdbd1764ae1653a760ffd9a8363c0b40f1a76091))
+* page through stored bundles and keep a valid draft ([c68488b](https://github.com/fulldecent/zellij-theme-picker-ng/commit/c68488b5856efd61f148c903af35f057daa76cde))
+* publish a recovered draft on the verified commit ([a0672b8](https://github.com/fulldecent/zellij-theme-picker-ng/commit/a0672b8cb4a2402ae26c1a2cc03767c88d636e62))
+* publish a verified draft and delete a broken one ([4b4e62c](https://github.com/fulldecent/zellij-theme-picker-ng/commit/4b4e62cd0535fbe3694d5cc2d451a7e759a6d20b))
+* publish the release before storing its attestations ([3366458](https://github.com/fulldecent/zellij-theme-picker-ng/commit/3366458a894a632a3e0c9eaa6e961446edc20c2b))
+* recover a draft before its tag exists ([f7a65a2](https://github.com/fulldecent/zellij-theme-picker-ng/commit/f7a65a21f00ae41bb369c932c915761723752e07))
+* require the stored attestation to match the local bundle ([6221caf](https://github.com/fulldecent/zellij-theme-picker-ng/commit/6221caf95ce75b52613d24a2c95a2082c27ddcc1))
+* resume attestation upload from the published sidecar ([29c2cd8](https://github.com/fulldecent/zellij-theme-picker-ng/commit/29c2cd86d6a005c7a55f8e2c204a9ef9b36b7a29))
+
+
+### Miscellaneous Chores
+
+* set the next release to 1.0.0 ([75c279a](https://github.com/fulldecent/zellij-theme-picker-ng/commit/75c279aaca430b8364dd68896179030c0bcdd318))
+
 ## 0.1.0 (2026-11-19)
 
 
