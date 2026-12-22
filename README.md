@@ -8,6 +8,10 @@ A window for choosing a Zellij theme. The theme changes as you move through the 
 
 This is a [Zellij](https://zellij.dev/) plugin and supports Zellij 0.46 or newer.
 
+## Upstream
+
+This plugin compiles against `zellij-tile` 0.46.1. Theme apply follows the configuration plugin in Zellij 0.46.1, commit [`af1cb35679f933382fd846325babe1a080508c5c`](https://github.com/zellij-org/zellij/commit/af1cb35679f933382fd846325babe1a080508c5c), at [`default-plugins/configuration`](https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/configuration). Built-in theme names follow that same release. The picker sends theme names, not a theme definition, so a later `terminal_colors` save on Zellij `main` does not change this window. Current released Zellij is 0.46.1. Unreleased `main` is [`d4dbd0aa3d5de689b466cd35e05f78411162cee0`](https://github.com/zellij-org/zellij/commit/d4dbd0aa3d5de689b466cd35e05f78411162cee0).
+
 ## Try it out
 
 1. Select the latest wasm release and install to your plugins folder:
