@@ -135,19 +135,23 @@ pub fn hit(cols: usize, chrome: &Chrome, column: usize) -> Option<Click> {
 
 fn wide() -> Vec<Chunk> {
     vec![
+        Chunk::new(" ", Look::Plain, Some(Click::Swap)),
         Chunk::new("Tab", Look::Reverse, Some(Click::Swap)),
         Chunk::new("↑", Look::Reverse, Some(Click::Up)),
         Chunk::new("↓", Look::Reverse, Some(Click::Down)),
-        Chunk::new(" Navigate  ", Look::Plain, Some(Click::Swap)),
+        Chunk::new(" Navigate ", Look::Plain, Some(Click::Swap)),
+        Chunk::new(" ", Look::Plain, Some(Click::Cancel)),
         Chunk::new("Esc", Look::Reverse, Some(Click::Cancel)),
-        Chunk::new(" Cancel  ", Look::Plain, Some(Click::Cancel)),
+        Chunk::new(" Cancel ", Look::Plain, Some(Click::Cancel)),
+        Chunk::new(" ", Look::Plain, Some(Click::Apply)),
         Chunk::new("Enter", Look::Reverse, Some(Click::Apply)),
-        Chunk::new(" Apply Changes", Look::Plain, Some(Click::Apply)),
+        Chunk::new(" Apply Changes ", Look::Plain, Some(Click::Apply)),
     ]
 }
 
 fn narrow() -> Vec<Chunk> {
     vec![
+        Chunk::new(" ", Look::Plain, Some(Click::Swap)),
         Chunk::new("Tab", Look::Reverse, Some(Click::Swap)),
         Chunk::new("↑", Look::Reverse, Some(Click::Up)),
         Chunk::new("↓", Look::Reverse, Some(Click::Down)),
@@ -269,16 +273,20 @@ mod tests {
     fn wide_bar_names_every_control() {
         let (ansi, hits) = render(72, &Chrome::default(), None);
         let text = visible(&ansi);
-        assert!(text.starts_with("Tab↑↓ Navigate  Esc Cancel  Enter Apply Changes"));
+        assert!(text.starts_with(" Tab↑↓ Navigate  Esc Cancel  Enter Apply Changes"));
         assert_eq!(UnicodeWidthStr::width(text.as_str()), 72);
         assert_eq!(hit(72, &Chrome::default(), 0), Some(Click::Swap));
-        assert_eq!(hit(72, &Chrome::default(), 3), Some(Click::Up));
-        assert_eq!(hit(72, &Chrome::default(), 4), Some(Click::Down));
-        assert_eq!(hit(72, &Chrome::default(), 6), Some(Click::Swap));
+        assert_eq!(hit(72, &Chrome::default(), 1), Some(Click::Swap));
+        assert_eq!(hit(72, &Chrome::default(), 4), Some(Click::Up));
+        assert_eq!(hit(72, &Chrome::default(), 5), Some(Click::Down));
+        assert_eq!(hit(72, &Chrome::default(), 7), Some(Click::Swap));
         assert_eq!(hit(72, &Chrome::default(), 16), Some(Click::Cancel));
-        assert_eq!(hit(72, &Chrome::default(), 20), Some(Click::Cancel));
+        assert_eq!(hit(72, &Chrome::default(), 17), Some(Click::Cancel));
+        assert_eq!(hit(72, &Chrome::default(), 21), Some(Click::Cancel));
         assert_eq!(hit(72, &Chrome::default(), 28), Some(Click::Apply));
-        assert_eq!(hit(72, &Chrome::default(), 34), Some(Click::Apply));
+        assert_eq!(hit(72, &Chrome::default(), 29), Some(Click::Apply));
+        assert_eq!(hit(72, &Chrome::default(), 35), Some(Click::Apply));
+        assert_eq!(hit(72, &Chrome::default(), 48), Some(Click::Apply));
         assert_eq!(hits.iter().filter(|hit| hit.2 == Click::Swap).count(), 2);
     }
 
@@ -286,19 +294,20 @@ mod tests {
     fn narrow_bar_keeps_the_keys() {
         let (ansi, _) = render(30, &Chrome::default(), None);
         let text = visible(&ansi);
-        assert!(text.starts_with("Tab↑↓  Esc  Enter"));
+        assert!(text.starts_with(" Tab↑↓  Esc  Enter"));
         assert!(!text.contains("Navigate"));
         assert_eq!(hit(30, &Chrome::default(), 0), Some(Click::Swap));
-        assert_eq!(hit(30, &Chrome::default(), 7), Some(Click::Cancel));
-        assert_eq!(hit(30, &Chrome::default(), 12), Some(Click::Apply));
+        assert_eq!(hit(30, &Chrome::default(), 1), Some(Click::Swap));
+        assert_eq!(hit(30, &Chrome::default(), 8), Some(Click::Cancel));
+        assert_eq!(hit(30, &Chrome::default(), 13), Some(Click::Apply));
     }
 
     #[test]
     fn hover_on_a_label_repaints_that_group() {
         let (plain, _) = render(72, &Chrome::default(), None);
-        let (hovered, _) = render(72, &Chrome::default(), Some(6));
+        let (hovered, _) = render(72, &Chrome::default(), Some(7));
         assert_ne!(plain, hovered);
-        let (arrow, _) = render(72, &Chrome::default(), Some(3));
+        let (arrow, _) = render(72, &Chrome::default(), Some(4));
         assert_ne!(arrow, hovered);
         assert_ne!(arrow, plain);
     }
