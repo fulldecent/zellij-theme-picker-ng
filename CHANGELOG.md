@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.0.1](https://github.com/fulldecent/zellij-theme-picker-ng/compare/v1.0.0...v1.0.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* classify skipped commits by subject and ignore superseded pending releases ([79a189a](https://github.com/fulldecent/zellij-theme-picker-ng/commit/79a189a400a4169c06a58a3eabe0b938151abd6a))
+* pad the shortcut row and keep neighboring button pads ([46c7f17](https://github.com/fulldecent/zellij-theme-picker-ng/commit/46c7f17d3578735698f241e7f4e2823abbc7689f))
+* refresh the skipped-release baseline and keep tags on main ([09607a6](https://github.com/fulldecent/zellij-theme-picker-ng/commit/09607a6f5f5a05968f7e367a8b381f7c06db483e))
+* treat a draft release as still unpublished ([1b3fb4c](https://github.com/fulldecent/zellij-theme-picker-ng/commit/1b3fb4c6e839b2687bacdda41780103fd64d60b0))
+* use a published release or the bootstrap tag as the scan baseline ([ff6be24](https://github.com/fulldecent/zellij-theme-picker-ng/commit/ff6be243e0aa1bf7607883668cd181795c69eba1))
+* use an unreleased version tag as the bootstrap scan baseline ([a7d1fe4](https://github.com/fulldecent/zellij-theme-picker-ng/commit/a7d1fe452ac5ce60b99c31510ac0182d2c20f421))
+
 ## [1.0.0](https://github.com/fulldecent/zellij-theme-picker-ng/compare/v0.1.0...v1.0.0) (2026-12-02)
 
 
